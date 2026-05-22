@@ -1,0 +1,15 @@
+{
+  "name": "shivarkaa-convert",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*", "workers/*"],
+  "scripts": {
+    "dev": "cd apps/web && npm run dev",
+    "build": "cd apps/web && npm run build",
+    "db:migrate": "cd apps/web && npx prisma migrate dev",
+    "db:generate": "cd apps/web && npx prisma generate",
+    "worker:dev": "cd workers/queue-worker && npm run dev",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  }
+}
+
