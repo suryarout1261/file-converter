@@ -6,12 +6,30 @@ import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const faqs = [
-  { q: 'Is SHIVARKAA CONVERT free to use?', a: 'Yes! Our free plan includes daily conversions with generous file size limits. Premium users enjoy unlimited conversions, faster processing, no ads, and access to AI-powered tools.' },
-  { q: 'Are my files secure?', a: 'Absolutely. All uploads are encrypted with 256-bit SSL. Files are processed in isolated environments and automatically deleted within 2 hours. We are fully GDPR compliant.' },
-  { q: 'What file formats are supported?', a: 'We support 50+ file formats including PDF, Word, Excel, PowerPoint, JPG, PNG, WebP, MP4, MP3, and many more. New formats are added regularly.' },
-  { q: 'How does the AI-powered conversion work?', a: 'Our AI engine intelligently analyzes your files to optimize conversions. It powers OCR text extraction, document summarization, smart compression, and background removal with state-of-the-art accuracy.' },
-  { q: 'What is the maximum file size?', a: 'Free users can upload files up to 25MB. Premium users enjoy uploads up to 500MB with batch processing capabilities.' },
-  { q: 'Can I convert multiple files at once?', a: 'Yes! Premium users can batch process multiple files simultaneously. Free users can convert files one at a time.' },
+  {
+    q: 'Is file2file365 completely free to use?',
+    a: 'Yes! file2file365 is 100% free with unlimited conversions for all 37 tools. Our service tagline is "No sign in, no premium, all handled by ads." We are fully funded by privacy-safe non-intrusive advertisements.',
+  },
+  {
+    q: 'Do I need to create an account or sign in?',
+    a: 'No sign in or account registration is ever required! You can drag and drop your files and convert them immediately without providing your email address or personal details.',
+  },
+  {
+    q: 'Are my files safe and secure?',
+    a: 'Absolutely. All transfers are encrypted with 256-bit SSL encryption. Uploaded and converted files are processed in secure memory buffers and automatically deleted from our servers within 2 hours.',
+  },
+  {
+    q: 'What is the maximum file size limit?',
+    a: 'Every user gets a generous 500MB file size limit for all 37 tools free of charge.',
+  },
+  {
+    q: 'Can I convert multiple files at once (batch processing)?',
+    a: 'Yes! Multi-file tools such as Merge PDF, JPG to PDF, and Image Compressor allow batch uploading and simultaneous conversion for free.',
+  },
+  {
+    q: 'Which tools and formats are available?',
+    a: 'We offer 37 functional tools covering PDF (16 tools), Images (9 tools), Video & Audio (5 tools), Spreadsheets & Documents (4 tools), and AI Intelligence (3 tools).',
+  },
 ];
 
 function FAQItem({ faq, index }: { faq: typeof faqs[0]; index: number }) {
@@ -29,7 +47,7 @@ function FAQItem({ faq, index }: { faq: typeof faqs[0]; index: number }) {
         onClick={() => setOpen(!open)}
         className="flex w-full items-center justify-between py-5 text-left"
       >
-        <span className="font-medium text-sm">{faq.q}</span>
+        <span className="font-semibold text-sm sm:text-base text-foreground">{faq.q}</span>
         <ChevronDown className={cn('h-4 w-4 text-muted-foreground transition-transform', open && 'rotate-180')} />
       </button>
       <div className={cn('overflow-hidden transition-all duration-300', open ? 'max-h-40 pb-5' : 'max-h-0')}>
@@ -41,15 +59,16 @@ function FAQItem({ faq, index }: { faq: typeof faqs[0]; index: number }) {
 
 export function FAQ() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-20 sm:py-28 bg-card/20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold font-display">Frequently Asked Questions</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold font-display text-foreground">Frequently Asked Questions</h2>
+          <p className="mt-3 text-sm text-muted-foreground">Everything you need to know about file2file365 free conversion engine.</p>
         </motion.div>
 
         <div>
@@ -77,4 +96,3 @@ export function FAQ() {
     </section>
   );
 }
-

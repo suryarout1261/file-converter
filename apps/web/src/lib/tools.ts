@@ -32,6 +32,7 @@ export const TOOLS: Tool[] = [
   { slug: 'word-to-pdf', title: 'Word to PDF', description: 'Convert Word documents to PDF format', category: 'pdf', iconName: 'FileText', inputFormats: ['.docx', '.doc'], outputFormat: '.pdf', popular: true },
   { slug: 'merge-pdf', title: 'Merge PDF', description: 'Combine multiple PDF files into one document', category: 'pdf', iconName: 'FileText', inputFormats: ['.pdf'], outputFormat: '.pdf', popular: true },
   { slug: 'compress-pdf', title: 'Compress PDF', description: 'Reduce PDF file size without losing quality', category: 'pdf', iconName: 'FileText', inputFormats: ['.pdf'], outputFormat: '.pdf', popular: true },
+  { slug: 'compress-file', title: 'Compress File', description: 'Compress any file (PDF, Image, Video, Document, Audio) without losing content', category: 'pdf', iconName: 'FileText', inputFormats: ['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.mp4', '.mov', '.mp3', '.wav', '.docx', '.xlsx', '.pptx', '.zip', '.txt'], outputFormat: '.pdf', popular: true },
   { slug: 'split-pdf', title: 'Split PDF', description: 'Split PDF into multiple documents', category: 'pdf', iconName: 'FileText', inputFormats: ['.pdf'], outputFormat: '.pdf' },
   { slug: 'jpg-to-pdf', title: 'JPG to PDF', description: 'Convert JPG images to PDF document', category: 'pdf', iconName: 'FileText', inputFormats: ['.jpg', '.jpeg'], outputFormat: '.pdf', popular: true },
   { slug: 'pdf-to-jpg', title: 'PDF to JPG', description: 'Convert PDF pages to JPG images', category: 'pdf', iconName: 'FileText', inputFormats: ['.pdf'], outputFormat: '.jpg' },
@@ -49,7 +50,6 @@ export const TOOLS: Tool[] = [
   { slug: 'jpg-to-png', title: 'JPG to PNG', description: 'Convert JPG images to PNG format', category: 'image', iconName: 'Image', inputFormats: ['.jpg', '.jpeg'], outputFormat: '.png', popular: true },
   { slug: 'png-to-jpg', title: 'PNG to JPG', description: 'Convert PNG images to JPG format', category: 'image', iconName: 'Image', inputFormats: ['.png'], outputFormat: '.jpg', popular: true },
   { slug: 'image-compressor', title: 'Image Compressor', description: 'Compress images without losing quality', category: 'image', iconName: 'Image', inputFormats: ['.jpg', '.jpeg', '.png', '.webp'], outputFormat: '.jpg', popular: true },
-  { slug: 'remove-background', title: 'Remove Background', description: 'AI-powered background removal from images', category: 'image', iconName: 'Image', inputFormats: ['.jpg', '.jpeg', '.png'], outputFormat: '.png', isAI: true, popular: true },
   { slug: 'resize-image', title: 'Resize Image', description: 'Resize images to any dimension', category: 'image', iconName: 'Image', inputFormats: ['.jpg', '.jpeg', '.png', '.webp'], outputFormat: '.jpg' },
   { slug: 'webp-converter', title: 'WebP Converter', description: 'Convert images to/from WebP format', category: 'image', iconName: 'Image', inputFormats: ['.jpg', '.jpeg', '.png', '.webp'], outputFormat: '.webp' },
   { slug: 'heic-to-jpg', title: 'HEIC to JPG', description: 'Convert Apple HEIC photos to JPG', category: 'image', iconName: 'Image', inputFormats: ['.heic'], outputFormat: '.jpg' },
@@ -63,18 +63,18 @@ export const TOOLS: Tool[] = [
 
   // Audio Tools
   { slug: 'mp3-converter', title: 'MP3 Converter', description: 'Convert audio files to MP3 format', category: 'audio', iconName: 'Music', inputFormats: ['.wav', '.aac', '.ogg', '.flac', '.m4a'], outputFormat: '.mp3' },
-  { slug: 'audio-cutter', title: 'Audio Cutter', description: 'Cut and trim audio files', category: 'audio', iconName: 'Music', inputFormats: ['.mp3', '.wav', '.ogg', '.m4a'], outputFormat: '.mp3' },
 
   // Document Tools
   { slug: 'excel-to-pdf', title: 'Excel to PDF', description: 'Convert Excel spreadsheets to PDF', category: 'spreadsheet', iconName: 'FileSpreadsheet', inputFormats: ['.xlsx', '.xls'], outputFormat: '.pdf' },
   { slug: 'ppt-to-pdf', title: 'PPT to PDF', description: 'Convert PowerPoint to PDF', category: 'presentation', iconName: 'Presentation', inputFormats: ['.pptx', '.ppt'], outputFormat: '.pdf' },
   { slug: 'csv-to-excel', title: 'CSV to Excel', description: 'Convert CSV files to Excel', category: 'spreadsheet', iconName: 'FileSpreadsheet', inputFormats: ['.csv'], outputFormat: '.xlsx' },
   { slug: 'html-to-pdf', title: 'HTML to PDF', description: 'Convert web pages to PDF', category: 'document', iconName: 'FileText', inputFormats: ['.html'], outputFormat: '.pdf' },
+  { slug: 'ipynb-to-pdf', title: 'IPYNB to PDF', description: 'Convert Jupyter Notebooks (.ipynb) with markdown, code cells, and outputs to PDF', category: 'document', iconName: 'FileText', inputFormats: ['.ipynb', '.json'], outputFormat: '.pdf', popular: true },
 
   // AI Tools
-  { slug: 'ai-ocr', title: 'AI OCR Extraction', description: 'Extract text from images and documents using AI', category: 'ai', iconName: 'Sparkles', inputFormats: ['.jpg', '.png', '.pdf'], outputFormat: '.txt', isAI: true, isPremium: true },
-  { slug: 'ai-pdf-summary', title: 'AI PDF Summarizer', description: 'Get AI-powered summaries of PDF documents', category: 'ai', iconName: 'Sparkles', inputFormats: ['.pdf'], outputFormat: '.txt', isAI: true, isPremium: true },
-  { slug: 'ai-resume-analyzer', title: 'AI Resume Analyzer', description: 'Analyze and optimize your resume with AI', category: 'ai', iconName: 'Sparkles', inputFormats: ['.pdf', '.docx'], outputFormat: '.pdf', isAI: true, isPremium: true },
+  { slug: 'ai-ocr', title: 'AI OCR Extraction', description: 'Extract text from images and documents with intelligent OCR', category: 'ai', iconName: 'Sparkles', inputFormats: ['.jpg', '.png', '.pdf'], outputFormat: '.txt', isAI: true, popular: true },
+  { slug: 'ai-pdf-summary', title: 'AI PDF Summarizer', description: 'Get intelligent AI summaries and key takeaways of PDF documents', category: 'ai', iconName: 'Sparkles', inputFormats: ['.pdf'], outputFormat: '.txt', isAI: true, popular: true },
+  { slug: 'ai-resume-analyzer', title: 'AI Resume Analyzer', description: 'Analyze and optimize your resume with comprehensive ATS audit reports', category: 'ai', iconName: 'Sparkles', inputFormats: ['.pdf', '.docx', '.txt'], outputFormat: '.pdf', isAI: true, popular: true },
 ];
 
 export function getToolBySlug(slug: string): Tool | undefined {

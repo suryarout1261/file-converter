@@ -14,28 +14,29 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
+      className="h-full flex"
     >
       <Link
         href={`/${tool.slug}`}
-        className="group relative flex flex-col items-center gap-4 rounded-2xl border border-border bg-card p-6 text-center transition-all duration-300 hover:border-brand-gold/30 hover:shadow-xl hover:shadow-brand-gold/5 hover:-translate-y-1"
+        className="group relative flex flex-col items-center justify-between gap-3 w-full h-full min-h-[220px] rounded-2xl border border-border bg-card p-6 text-center transition-all duration-300 hover:border-brand-gold/40 hover:shadow-xl hover:shadow-brand-gold/5 hover:-translate-y-1"
       >
         {tool.isAI && (
-          <span className="absolute top-3 right-3 rounded-full bg-brand-gold/10 px-2 py-0.5 text-[10px] font-semibold text-brand-gold">
+          <span className="absolute top-3 right-3 rounded-full bg-brand-gold/10 px-2 py-0.5 text-[10px] font-semibold text-brand-gold border border-brand-gold/20">
             AI
           </span>
         )}
         <div
-          className="flex h-14 w-14 items-center justify-center rounded-xl transition-colors duration-300"
+          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105"
           style={{ backgroundColor: `${category.color}15` }}
         >
           <ToolIcon name={tool.iconName} className="h-7 w-7" style={{ color: category.color }} />
         </div>
-        <div>
-          <h3 className="font-semibold text-sm">{tool.title}</h3>
-          <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">{tool.description}</p>
+        <div className="flex-1 flex flex-col justify-start w-full">
+          <h3 className="font-semibold text-sm line-clamp-1 text-foreground group-hover:text-brand-sapphire transition-colors">{tool.title}</h3>
+          <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed line-clamp-2">{tool.description}</p>
         </div>
-        <span className="inline-flex items-center text-xs font-medium text-brand-sapphire opacity-0 transition-opacity group-hover:opacity-100">
-          Use Tool <ArrowRight className="ml-1 h-3 w-3" />
+        <span className="inline-flex items-center text-xs font-medium text-brand-sapphire group-hover:text-brand-indigo transition-colors mt-auto pt-2">
+          Use Tool <ArrowRight className="ml-1 h-3 w-3 transition-transform group-hover:translate-x-1" />
         </span>
       </Link>
     </motion.div>
@@ -71,7 +72,7 @@ export function PopularTools() {
             href="/tools"
             className="inline-flex items-center gap-2 text-sm font-medium text-brand-sapphire hover:text-brand-indigo transition-colors"
           >
-            View All 50+ Tools <ArrowRight className="h-4 w-4" />
+            View All 37 Free Tools <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

@@ -48,25 +48,25 @@ export default function SettingsPage() {
 
   const handleDelete = () => {
     signOut();
-    localStorage.removeItem('shivarkaa_user');
-    localStorage.removeItem('shivarkaa_last_date');
+    localStorage.removeItem('filetofile365_user');
+    localStorage.removeItem('filetofile365_last_date');
     router.push('/');
   };
 
-  const isPremium = user.plan === 'premium';
+  const isPremium = false;
 
   return (
     <div className="min-h-[80vh] px-4 py-16">
       <div className="mx-auto max-w-2xl">
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-2xl font-bold font-display">Account Settings</h1>
-          <Link href="/profile"><Button variant="ghost" size="sm">← Back to Profile</Button></Link>
+          <h1 className="text-2xl font-bold font-display">User Preferences</h1>
+          <Link href="/tools"><Button variant="ghost" size="sm">← Browse Tools</Button></Link>
         </div>
 
         {/* Profile Section */}
         <div className="rounded-2xl border border-border bg-card p-6 mb-6">
           <h2 className="font-semibold flex items-center gap-2 mb-6">
-            <User className="h-4 w-4 text-brand-gold" /> Profile Information
+            <User className="h-4 w-4 text-brand-gold" /> User Preferences
           </h2>
           <div className="space-y-4">
             <div>
@@ -79,14 +79,8 @@ export default function SettingsPage() {
               />
             </div>
             <div>
-              <label className="text-sm font-medium mb-1.5 block">Email Address</label>
-              <input
-                type="email"
-                value={email}
-                disabled
-                className="w-full rounded-lg border border-border bg-muted py-2.5 px-4 text-sm text-muted-foreground cursor-not-allowed"
-              />
-              <p className="text-xs text-muted-foreground mt-1">Email cannot be changed in demo mode.</p>
+              <label className="text-sm font-medium mb-1.5 block">Account Status</label>
+              <p className="text-sm text-muted-foreground">Guest User (No sign in required • 100% Free)</p>
             </div>
           </div>
         </div>
@@ -94,43 +88,21 @@ export default function SettingsPage() {
         {/* Plan Section */}
         <div className="rounded-2xl border border-border bg-card p-6 mb-6">
           <h2 className="font-semibold flex items-center gap-2 mb-4">
-            <Crown className="h-4 w-4 text-brand-gold" /> Subscription Plan
+            <Crown className="h-4 w-4 text-brand-gold" /> Plan & Limits
           </h2>
-          <div className="flex items-center justify-between p-4 rounded-xl bg-muted/50">
+          <div className="flex items-center justify-between p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
             <div>
-              <p className="font-medium">{isPremium ? 'Premium Plan' : 'Free Plan'}</p>
-              <p className="text-sm text-muted-foreground">
-                {isPremium ? '$9/month • Unlimited conversions • 500MB • AI Tools • Batch' : '5 conversions/day • 25MB limit • No AI tools'}
+              <p className="font-semibold text-foreground">Free Forever (Ad-Supported)</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Unlimited conversions • 500MB max file size • All 37 tools unlocked
               </p>
             </div>
-            {!isPremium && (
-              <Link href="/checkout"><Button variant="gold" size="sm">Upgrade</Button></Link>
-            )}
-            {isPremium && (
-              <span className="text-xs font-semibold text-brand-gold bg-brand-gold/10 px-3 py-1 rounded-full">Active</span>
-            )}
+            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/20 px-3 py-1 rounded-full">
+              Active
+            </span>
           </div>
-          {isPremium && (
-            <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-              <div className="flex justify-between p-3 rounded-lg bg-green-500/5 border border-green-500/10">
-                <span className="text-muted-foreground">File Size Limit</span>
-                <span className="font-medium text-green-600">500 MB</span>
-              </div>
-              <div className="flex justify-between p-3 rounded-lg bg-green-500/5 border border-green-500/10">
-                <span className="text-muted-foreground">Conversions</span>
-                <span className="font-medium text-green-600">Unlimited</span>
-              </div>
-              <div className="flex justify-between p-3 rounded-lg bg-green-500/5 border border-green-500/10">
-                <span className="text-muted-foreground">Batch Processing</span>
-                <span className="font-medium text-green-600">Enabled</span>
-              </div>
-              <div className="flex justify-between p-3 rounded-lg bg-green-500/5 border border-green-500/10">
-                <span className="text-muted-foreground">AI Tools</span>
-                <span className="font-medium text-green-600">All Access</span>
-              </div>
-            </div>
-          )}
         </div>
+
 
         {/* Notifications */}
         <div className="rounded-2xl border border-border bg-card p-6 mb-6">

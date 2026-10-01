@@ -39,17 +39,17 @@ export function ToolPageClient({ tool, relatedTools, category, faqData }: ToolPa
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
+          className="text-center mb-8"
         >
           <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl mb-6" style={{ backgroundColor: `${category.color}15` }}>
             <ToolIcon name={tool.iconName} className="h-8 w-8" style={{ color: category.color }} />
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display">{tool.title}</h1>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">{tool.description}. Fast, free, and secure. No registration required.</p>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-foreground">{tool.title}</h1>
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">{tool.description}. 100% free with no sign in required.</p>
           {tool.isAI && (
             <div className="inline-flex items-center gap-2 rounded-full border border-brand-gold/30 bg-brand-gold/10 px-4 py-1.5 mt-4">
               <Sparkles className="h-3.5 w-3.5 text-brand-gold" />
-              <span className="text-xs font-medium text-brand-gold">AI-Powered</span>
+              <span className="text-xs font-semibold text-brand-gold">AI-Powered • 100% Free</span>
             </div>
           )}
         </motion.div>
@@ -61,24 +61,26 @@ export function ToolPageClient({ tool, relatedTools, category, faqData }: ToolPa
 
         {/* Security banner */}
         <div className="flex items-center justify-center gap-6 mt-8 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5"><Shield className="h-3.5 w-3.5" /> Encrypted Transfer</span>
+          <span className="inline-flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-brand-sapphire" /> Encrypted Transfer</span>
           <span>•</span>
           <span>Auto-Delete in 2h</span>
           <span>•</span>
-          <span>No Registration</span>
+          <span>No Sign In Required</span>
+          <span>•</span>
+          <span>Ad-Supported Free</span>
         </div>
 
         {/* SEO Content */}
         <section className="mt-24 max-w-3xl mx-auto">
-          <h2 className="text-2xl font-bold font-display mb-4">How to {tool.title} Online</h2>
+          <h2 className="text-2xl font-bold font-display mb-4 text-foreground">How to use {tool.title} Online for Free</h2>
           <div className="space-y-4 text-muted-foreground text-sm leading-relaxed">
             <p>Using our free online {tool.title.toLowerCase()} tool is simple and takes just seconds:</p>
             <ol className="list-decimal list-inside space-y-2">
               <li>Upload your file by dragging and dropping or clicking the upload area above.</li>
-              <li>Our AI-powered engine will automatically process and convert your file.</li>
-              <li>Download your converted file instantly — no email or registration needed.</li>
+              <li>Our native file2file365 engine automatically processes and converts your file.</li>
+              <li>Download your converted file instantly — no email or account registration needed.</li>
             </ol>
-            <p>SHIVARKAA CONVERT uses advanced processing engines to deliver the highest quality {tool.title.toLowerCase()} conversions available online. All files are encrypted during transfer and automatically deleted from our servers within 2 hours.</p>
+            <p>file2file365 uses high-performance processing engines to deliver the highest quality {tool.title.toLowerCase()} conversions available online. All files are encrypted during transfer and automatically deleted from our servers within 2 hours.</p>
           </div>
         </section>
 
@@ -143,6 +145,7 @@ function extToMime(ext: string): string {
     '.mp4': 'video/mp4', '.avi': 'video/x-msvideo', '.mkv': 'video/x-matroska', '.mov': 'video/quicktime', '.webm': 'video/webm',
     '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.flac': 'audio/flac', '.aac': 'audio/aac', '.m4a': 'audio/mp4',
     '.html': 'text/html', '.csv': 'text/csv', '.txt': 'text/plain',
+    '.ipynb': 'application/json', '.json': 'application/json', '.zip': 'application/zip',
   };
   return map[ext] || 'application/octet-stream';
 }

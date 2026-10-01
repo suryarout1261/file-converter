@@ -5,12 +5,12 @@ import { createContext, useContext, useEffect, useState, ReactNode } from 'react
 export interface User {
   email: string;
   name: string;
-  plan: 'free' | 'premium';
+  plan: 'free';
   joinedAt: string;
   avatar?: string;
   conversionsToday: number;
   maxConversions: number;
-  maxFileSize: number; // in bytes
+  maxFileSize: number;
   batchEnabled: boolean;
   aiToolsEnabled: boolean;
   notifications: boolean;
@@ -22,130 +22,99 @@ export interface User {
 interface AuthContextType {
   user: User | null;
   isLoading: boolean;
-  signIn: (email: string, name?: string) => void;
+  signIn: (email?: string, name?: string) => void;
   signInWithGoogle: () => void;
   signOut: () => void;
   upgradeToPremium: () => void;
-  incrementConversion: () => boolean; // returns false if limit reached
+  incrementConversion: () => boolean;
   updateProfile: (updates: Partial<User>) => void;
   canUseFeature: (feature: 'batch' | 'ai' | 'largeFile') => boolean;
   getMaxFileSize: () => number;
 }
 
+const UNLIMITED_LIMITS = {
+  maxConversions: 999999,
+  maxFileSize: 500 * 1024 * 1024, // 500MB free
+  batchEnabled: true,
+  aiToolsEnabled: true,
+};
+
+const defaultGuestUser: User = {
+  email: 'guest@filetofile365.com',
+  name: 'Free User',
+  plan: 'free',
+  joinedAt: new Date().toISOString(),
+  conversionsToday: 0,
+  maxConversions: UNLIMITED_LIMITS.maxConversions,
+  maxFileSize: UNLIMITED_LIMITS.maxFileSize,
+  batchEnabled: true,
+  aiToolsEnabled: true,
+  notifications: true,
+  newsletter: false,
+  language: 'en',
+  timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+};
+
 const AuthContext = createContext<AuthContextType>({
-  user: null,
-  isLoading: true,
+  user: defaultGuestUser,
+  isLoading: false,
   signIn: () => {},
   signInWithGoogle: () => {},
   signOut: () => {},
   upgradeToPremium: () => {},
   incrementConversion: () => true,
   updateProfile: () => {},
-  canUseFeature: () => false,
-  getMaxFileSize: () => 25 * 1024 * 1024,
+  canUseFeature: () => true,
+  getMaxFileSize: () => UNLIMITED_LIMITS.maxFileSize,
 });
 
-const FREE_LIMITS = {
-  maxConversions: 5,
-  maxFileSize: 25 * 1024 * 1024, // 25MB
-  batchEnabled: false,
-  aiToolsEnabled: false,
-};
-
-const PREMIUM_LIMITS = {
-  maxConversions: 9999,
-  maxFileSize: 500 * 1024 * 1024, // 500MB
-  batchEnabled: true,
-  aiToolsEnabled: true,
-};
-
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(defaultGuestUser);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem('shivarkaa_user');
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      // Reset daily conversions if new day
-      const lastDate = localStorage.getItem('shivarkaa_last_date');
-      const today = new Date().toDateString();
-      if (lastDate !== today) {
-        parsed.conversionsToday = 0;
-        localStorage.setItem('shivarkaa_last_date', today);
+    try {
+      const stored = localStorage.getItem('filetofile365_user');
+      if (stored) {
+        setUser(JSON.parse(stored));
+      } else {
+        setUser(defaultGuestUser);
       }
-      setUser(parsed);
+    } catch {
+      setUser(defaultGuestUser);
     }
     setIsLoading(false);
   }, []);
 
   const persist = (u: User | null) => {
-    if (u) localStorage.setItem('shivarkaa_user', JSON.stringify(u));
-    else localStorage.removeItem('shivarkaa_user');
-    setUser(u);
+    if (u) localStorage.setItem('filetofile365_user', JSON.stringify(u));
+    else localStorage.removeItem('filetofile365_user');
+    setUser(u || defaultGuestUser);
   };
 
-  const createUser = (email: string, name?: string, avatar?: string): User => ({
-    email,
-    name: name || email.split('@')[0],
-    plan: 'free',
-    joinedAt: new Date().toISOString(),
-    avatar,
-    conversionsToday: 0,
-    maxConversions: FREE_LIMITS.maxConversions,
-    maxFileSize: FREE_LIMITS.maxFileSize,
-    batchEnabled: FREE_LIMITS.batchEnabled,
-    aiToolsEnabled: FREE_LIMITS.aiToolsEnabled,
-    notifications: true,
-    newsletter: false,
-    language: 'en',
-    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-  });
-
-  const signIn = (email: string, name?: string) => {
-    const stored = localStorage.getItem('shivarkaa_user');
-    if (stored) {
-      const existing = JSON.parse(stored);
-      if (existing.email === email) {
-        persist(existing);
-        return;
-      }
-    }
-    persist(createUser(email, name));
-    localStorage.setItem('shivarkaa_last_date', new Date().toDateString());
+  const signIn = (email?: string, name?: string) => {
+    const newUser: User = {
+      ...defaultGuestUser,
+      email: email || 'guest@filetofile365.com',
+      name: name || 'Free User',
+    };
+    persist(newUser);
   };
 
   const signInWithGoogle = () => {
-    // Simulated Google OAuth - in production use NextAuth/Clerk
-    const googleUser = createUser(
-      'user@gmail.com',
-      'Google User',
-      'https://lh3.googleusercontent.com/a/default-user'
-    );
-    persist(googleUser);
-    localStorage.setItem('shivarkaa_last_date', new Date().toDateString());
+    signIn('google-user@gmail.com', 'Google User');
   };
 
-  const signOut = () => persist(null);
+  const signOut = () => persist(defaultGuestUser);
 
   const upgradeToPremium = () => {
-    if (user) {
-      persist({
-        ...user,
-        plan: 'premium',
-        maxConversions: PREMIUM_LIMITS.maxConversions,
-        maxFileSize: PREMIUM_LIMITS.maxFileSize,
-        batchEnabled: PREMIUM_LIMITS.batchEnabled,
-        aiToolsEnabled: PREMIUM_LIMITS.aiToolsEnabled,
-      });
-    }
+    // Already 100% free with unlimited features
   };
 
   const incrementConversion = (): boolean => {
-    if (!user) return true; // anonymous users get basic access
-    if (user.plan === 'premium') return true;
-    if (user.conversionsToday >= user.maxConversions) return false;
-    persist({ ...user, conversionsToday: user.conversionsToday + 1 });
+    if (user) {
+      persist({ ...user, conversionsToday: (user.conversionsToday || 0) + 1 });
+    }
     return true;
   };
 
@@ -153,21 +122,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (user) persist({ ...user, ...updates });
   };
 
-  const canUseFeature = (feature: 'batch' | 'ai' | 'largeFile'): boolean => {
-    if (!user) return false;
-    if (user.plan === 'premium') return true;
-    switch (feature) {
-      case 'batch': return user.batchEnabled;
-      case 'ai': return user.aiToolsEnabled;
-      case 'largeFile': return false;
-      default: return false;
-    }
-  };
+  const canUseFeature = (): boolean => true; // All features 100% free & open
 
-  const getMaxFileSize = (): number => {
-    if (!user) return FREE_LIMITS.maxFileSize;
-    return user.plan === 'premium' ? PREMIUM_LIMITS.maxFileSize : FREE_LIMITS.maxFileSize;
-  };
+  const getMaxFileSize = (): number => UNLIMITED_LIMITS.maxFileSize;
 
   return (
     <AuthContext.Provider value={{ user, isLoading, signIn, signInWithGoogle, signOut, upgradeToPremium, incrementConversion, updateProfile, canUseFeature, getMaxFileSize }}>
@@ -177,3 +134,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 
 export const useAuth = () => useContext(AuthContext);
+

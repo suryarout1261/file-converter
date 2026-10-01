@@ -3,6 +3,7 @@ import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/lib/auth-context';
+import { AdBanner } from '@/components/ads/ad-banner';
 import { SITE } from '@/lib/utils';
 import './globals.css';
 
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} — ${SITE.tagline}`, template: `%s | ${SITE.name}` },
   description: SITE.description,
-  keywords: ['pdf converter', 'file converter', 'compress pdf', 'image converter', 'pdf to word', 'merge pdf', 'ai ocr', 'document tools'],
+  keywords: ['file to file 365', 'free file converter', 'no sign in converter', 'pdf converter', 'compress pdf', 'image converter', 'pdf to word', 'merge pdf', 'ai ocr', 'document tools'],
   authors: [{ name: SITE.company }],
   openGraph: {
     type: 'website',
@@ -34,13 +35,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen flex flex-col">
         <AuthProvider>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </ThemeProvider>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <AdBanner format="sticky-bottom" />
+            <Footer />
+          </ThemeProvider>
         </AuthProvider>
       </body>
     </html>
   );
 }
+

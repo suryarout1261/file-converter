@@ -9,7 +9,7 @@ export interface ActivityRecord {
   status: 'completed' | 'failed';
 }
 
-const STORAGE_KEY = 'shivarkaa_activity';
+const STORAGE_KEY = 'filetofile365_activity';
 const MAX_RECORDS = 50;
 
 export function getActivity(): ActivityRecord[] {
@@ -25,7 +25,6 @@ export function addActivity(record: Omit<ActivityRecord, 'id' | 'timestamp'>): v
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     timestamp: new Date().toISOString(),
   });
-  // Keep only last MAX_RECORDS
   localStorage.setItem(STORAGE_KEY, JSON.stringify(activity.slice(0, MAX_RECORDS)));
 }
 
@@ -46,23 +45,22 @@ export function formatRelativeTime(isoString: string): string {
   return new Date(isoString).toLocaleDateString();
 }
 
-// Tool-specific multi-file limits
+// Tool-specific multi-file limits (all 100% free)
 export const MULTI_FILE_TOOLS: Record<string, { freeMax: number; premiumMax: number; label: string }> = {
-  'jpg-to-pdf': { freeMax: 30, premiumMax: 999, label: 'images' },
-  'png-to-pdf': { freeMax: 30, premiumMax: 999, label: 'images' },
-  'merge-pdf': { freeMax: 5, premiumMax: 999, label: 'PDFs' },
-  'image-compressor': { freeMax: 10, premiumMax: 999, label: 'images' },
-  'merge-presentations': { freeMax: 5, premiumMax: 999, label: 'presentations' },
-  'merge-spreadsheets': { freeMax: 5, premiumMax: 999, label: 'spreadsheets' },
+  'jpg-to-pdf': { freeMax: 50, premiumMax: 100, label: 'images' },
+  'png-to-pdf': { freeMax: 50, premiumMax: 100, label: 'images' },
+  'merge-pdf': { freeMax: 50, premiumMax: 100, label: 'PDFs' },
+  'image-compressor': { freeMax: 50, premiumMax: 100, label: 'images' },
 };
 
 export function isMultiFileTool(toolSlug: string): boolean {
   return toolSlug in MULTI_FILE_TOOLS;
 }
 
-export function getMaxFiles(toolSlug: string, isPremium: boolean): number {
+export function getMaxFiles(toolSlug: string, isPremium?: boolean): number {
   const config = MULTI_FILE_TOOLS[toolSlug];
   if (!config) return 1;
-  return isPremium ? config.premiumMax : config.freeMax;
+  return config.premiumMax || 50;
 }
+
 

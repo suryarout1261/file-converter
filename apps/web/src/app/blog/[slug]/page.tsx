@@ -17,7 +17,7 @@ Large PDF files are a common challenge. Whether you're trying to send a document
 ## Methods to Compress PDF
 
 ### 1. Online Compression Tools
-The fastest way to compress a PDF is using an online tool like **Shivarkaa Convert**. Simply upload your file, and our AI-powered engine will optimize it while maintaining quality.
+The fastest way to compress a PDF is using an online tool like **file2file365**. Simply upload your file, and our AI-powered engine will optimize it while maintaining quality.
 
 ### 2. Reduce Image Quality
 Most PDF file size comes from embedded images. By reducing image resolution from 300 DPI to 150 DPI, you can often cut file size by 50% or more.
@@ -38,7 +38,7 @@ PDF/A is an archival format that's often smaller than standard PDFs because it r
 - Use lossless compression for text-heavy documents
 - Use lossy compression for image-heavy documents
 
-## Try Shivarkaa Convert
+## Try file2file365
 
 Our AI-powered PDF compressor can reduce file sizes by up to 80% while maintaining visual quality. Try it free today!
     `,
@@ -55,7 +55,7 @@ PDFs are great for sharing, but editing them is difficult. Converting to Word fo
 
 ## Top PDF to Word Converters
 
-### 1. Shivarkaa Convert (Recommended)
+### 1. file2file365 (Recommended)
 - AI-powered conversion preserves formatting
 - Handles tables, images, and complex layouts
 - Free tier available
@@ -88,7 +88,7 @@ PDFs are great for sharing, but editing them is difficult. Converting to Word fo
 
 ## Conclusion
 
-For the best combination of quality, speed, and security, try Shivarkaa Convert's AI-powered PDF to Word converter.
+For the best combination of quality, speed, and security, try file2file365's AI-powered PDF to Word converter.
     `,
   },
   'jpg-vs-png-when-to-use-which-format': {
@@ -141,7 +141,7 @@ Choosing the right image format can significantly impact file size, quality, and
 
 ## Converting Between Formats
 
-Use Shivarkaa Convert to easily switch between JPG and PNG formats while optimizing file size.
+Use file2file365 to easily switch between JPG and PNG formats while optimizing file size.
     `,
   },
   'how-to-convert-mp4-to-mp3-online': {
@@ -156,7 +156,7 @@ Need just the audio from a video? Converting MP4 to MP3 is the fastest way to ge
 
 ## Step-by-Step Guide
 
-1. **Go to Shivarkaa Convert** MP4 to MP3 tool
+1. **Go to file2file365** MP4 to MP3 tool
 2. **Upload your video** file (drag & drop or click to browse)
 3. **Choose quality** settings (128kbps, 192kbps, or 320kbps)
 4. **Click Convert** and wait for processing
@@ -228,7 +228,7 @@ Modern OCR uses deep learning to achieve:
 - Process forms and applications
 - Archive historical documents
 
-## Try AI OCR on Shivarkaa Convert
+## Try AI OCR on file2file365
 
 Our AI-powered OCR extracts text from any image or scanned PDF with industry-leading accuracy.
     `,
@@ -243,7 +243,7 @@ Our AI-powered OCR extracts text from any image or scanned PDF with industry-lea
 
 Combining multiple PDFs into a single document makes sharing and organizing files much easier.
 
-## How to Merge PDFs with Shivarkaa Convert
+## How to Merge PDFs with file2file365
 
 1. Go to the **Merge PDF** tool
 2. Upload your PDF files (drag & drop multiple)
@@ -334,7 +334,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         {/* CTA */}
         <div className="mt-16 rounded-2xl border border-brand-gold/20 bg-brand-gold/5 p-8 text-center">
           <h3 className="text-xl font-bold mb-2">Ready to try it?</h3>
-          <p className="text-muted-foreground mb-6">Convert your files instantly with Shivarkaa Convert — free, fast, and secure.</p>
+          <p className="text-muted-foreground mb-6">Convert your files instantly with file2file365 — free, fast, and secure.</p>
           <Link href="/"><Button variant="gold" size="lg">Try Free Now</Button></Link>
         </div>
       </article>

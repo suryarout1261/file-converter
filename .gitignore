@@ -53,3 +53,27 @@ pnpm-debug.log*
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Runtime/generated uploads
+apps/web/uploads/
+
+# Local scratch/test files
+apps/web/scratch_test/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Runtime/generated uploads
+apps/web/uploads/
+uploads/
+
+# Scratch/test files
+apps/web/scratch_test/
+scratch_test_sample.*
+
+# Python cache
+__pycache__/
+*.pyc
+
+# TypeScript build cache
+*.tsbuildinfo

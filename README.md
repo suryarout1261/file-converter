@@ -86,7 +86,7 @@ PDF to Word, Word to PDF, Merge PDF, Compress PDF, Split PDF, JPG to PDF, PDF to
 JPG ↔ PNG, Image Compressor, Remove Background (AI), Resize Image, WebP Converter, HEIC to JPG, SVG to PNG, Crop Image
 
 ### Video & Audio Tools
-MP4 to MP3, Video Compressor, Video Converter, MP3 Converter, Audio Cutter
+MP4 to MP3, Video Compressor, Video Converter, MP3 Converter
 
 ### AI Tools
 AI OCR Extraction, AI PDF Summarizer, AI Resume Analyzer

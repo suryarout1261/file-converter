@@ -29,7 +29,7 @@ export default function ProfilePage() {
     );
   }
 
-  const isPremium = user.plan === 'premium';
+  const isPremium = false;
 
   return (
     <div className="min-h-[80vh] px-4 py-16">
@@ -51,9 +51,9 @@ export default function ProfilePage() {
                 Joined {new Date(user.joinedAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
               </div>
             </div>
-            <div className={`px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 ${isPremium ? 'bg-brand-gold/20 text-brand-gold border border-brand-gold/30' : 'bg-muted text-muted-foreground border border-border'}`}>
-              {isPremium ? <Crown className="h-4 w-4" /> : <Star className="h-4 w-4" />}
-              {isPremium ? 'Premium' : 'Free Plan'}
+            <div className="px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <Star className="h-4 w-4" />
+              <span>100% Free Plan</span>
             </div>
           </div>
         </div>

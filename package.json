@@ -1,5 +1,5 @@
 {
-  "name": "shivarkaa-convert",
+  "name": "file2file365",
   "private": true,
   "workspaces": ["apps/*", "packages/*", "workers/*"],
   "scripts": {

@@ -18,10 +18,14 @@ export function getFileExtension(filename: string): string {
 }
 
 export const SITE = {
-  name: 'SHIVARKAA CONVERT',
-  company: 'SHIVARKAA DIGITAL',
-  url: process.env.NEXT_PUBLIC_APP_URL || 'https://convert.shivarkaa.com',
-  description: 'AI-powered file conversion and document utility platform. Convert PDF, images, videos, and documents instantly.',
-  tagline: 'Convert Anything. Instantly.',
+  name: 'file2file365',
+  displayName: 'file2file365',
+  domain: 'file2file365.com',
+  company: 'file2file365',
+  url: process.env.NEXT_PUBLIC_APP_URL || 'https://file2file365.com',
+  contactEmail: 'suryaprasadrout1261@gmail.com',
+  description: 'Free online file conversion and document utility platform. Convert PDF, images, audio, video, documents, and spreadsheets instantly on file2file365.com.',
+  tagline: 'No sign in, no premium, all handled by ads.',
 };
+
 

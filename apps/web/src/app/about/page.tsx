@@ -7,9 +7,9 @@ export default function AboutPage() {
     <div className="min-h-[80vh] px-4 py-16">
       <div className="mx-auto max-w-4xl">
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold font-display mb-4">About SHIVARKAA DIGITAL</h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            We&apos;re building the future of file management — an AI-powered platform that makes document conversion instant, intelligent, and accessible to everyone.
+          <h1 className="text-4xl font-bold font-display mb-4">About file2file365</h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            The 100% free online file operating system. No sign in, no premium, all handled by ads.
           </p>
         </div>
 
@@ -82,7 +82,7 @@ export default function AboutPage() {
         <div className="text-center">
           <h2 className="text-2xl font-bold font-display mb-4">The Team</h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            SHIVARKAA DIGITAL is a product studio focused on building premium SaaS tools. Our team combines expertise in AI, cloud infrastructure, and product design to create tools people love.
+            file2file365 is dedicated to providing high-speed, privacy-first file conversion tools with zero barriers. We believe essential tools should be free for everyone, funded cleanly through non-intrusive advertisements.
           </p>
         </div>
       </div>
